@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Volunteer | Food Bank</title>
+
+<link rel="stylesheet" href="reaching.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+</head>
+
+<body style="background-color:#e8eaec;">
+
+<header>
+<div class="first">
+
+<div>
+<a href="index.html">
+<img src="./asset/logo.png" alt="Reaching Out">
+</a>
+</div>
+
+<div>
+<ul>
+<li><a href="About.html">About Us</a></li>
+<li><a href="Get_help.html">Get Help</a></li>
+<li><a href="Give_help.html" style="color:#f57c15;">Give Help</a></li>
+<li><a href="Location.html">Locations</a></li>
+<li><a href="Contact_Us.html">Contact Us</a></li>
+<li><a href="" class="nate">Donate</a></li>
+</ul>
+</div>
+
+</div>
+</header>
+
+
+
+<section class="body" style="margin:100px 0;">
+
+<main class="container">
+
+<header class="header">
+<h1>Join the Team</h1>
+<p>Help us fight hunger in our community. Fill out the form below to get started.</p>
+</header>
+
+
+<section class="form-card">
+
+<form id="volunteer-form">
+
+<div class="input-row">
+
+<div class="field">
+<label for="FirstName">First Name</label>
+<input type="text" required id="FirstName">
+</div>
+
+<div class="field">
+<label for="LastName">Last Name</label>
+<input type="text" required id="LastName">
+</div>
+
+</div>
+
+
+<div class="field">
+<label for="UserEmail">Email Address</label>
+<input type="email" required id="UserEmail">
+</div>
+
+
+<div class="field">
+<label for="PhoneNumber">Phone Number</label>
+<input type="tel" required id="PhoneNumber">
+</div>
+
+
+<div class="field">
+<label for="Availability">Availability</label>
+<select id="Availability">
+<option value="weekdays">Weekdays</option>
+<option value="weekends">Weekends</option>
+<option value="flexible">Flexible</option>
+</select>
+</div>
+
+
+<div class="field">
+<label for="UserMessage">Message (Optional)</label>
+<textarea rows="3" id="UserMessage"></textarea>
+</div>
+
+
+<button type="submit">Submit Application</button>
+
+<p class="post-submit-note">
+<strong>Next Steps:</strong> We'll review your details and reach out via email within 48 hours.
+</p>
+
+</form>
+
+</section>
+</main>
+
+</section>
+
+
+
+<footer>
+
+<section class="foot">
+
+<div class="dom">
+<h1 class="donate">Make a donation</h1>
+
+<div class="foots">
+<p>Your generous contributions are <br>vital to keeping our doors open <br>and our programs running.</p>
+<a href="">Donate here</a>
+</div>
+
+</div>
+
+<span class="inline"></span>
+
+<div>
+<span class="socials"><i class="bi bi-twitter-x"></i></span>
+<span class="socials"><i class="bi bi-facebook"></i></span>
+</div>
+
+</section>
+
+
+
+<section class="footer">
+
+<div class="footer-container">
+
+<div class="footer-about">
+<h3>FoodBank</h3>
+<p>Helping families access food and essential support.</p>
+</div>
+
+<div class="footer-links">
+<h4>Quick Links</h4>
+
+<ul class="link">
+<li><a href="index.html">Home</a></li>
+<li><a href="About.html">About</a></li>
+<li><a href="">Programs</a></li>
+<li><a href="Contact_Us.html">Contact</a></li>
+</ul>
+
+</div>
+
+
+<div class="footer-support">
+<h4>Support</h4>
+
+<ul class="link">
+<li><a href="Get_help.html">Get Help</a></li>
+<li><a href="Give_help.html">Volunteer</a></li>
+<li><a href="">Programs</a></li>
+<li><a href="">Donate</a></li>
+<li><a href="">FAQ</a></li>
+</ul>
+
+</div>
+
+
+<div class="footer-contact">
+<h4>Contact</h4>
+<p>93 Brantley Road, Birmingham</p>
+<p>+44 000 000 0000</p>
+<p>info@foodbank.org</p>
+</div>
+
+</div>
+
+<p class="copyright">© 2026 FoodBank All rights reserved.</p>
+
+</section>
+
+</footer>
+
+
+
+<script type="module">
+    console.log("Firebase script loaded");
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+const firebaseConfig = {
+apiKey: "AIzaSyAvcXCCbJwdzxymaEMJLIUgpcOa-RB1wHs",
+authDomain: "reaching-out-52e44.firebaseapp.com",
+projectId: "reaching-out-52e44",
+storageBucket: "reaching-out-52e44.firebasestorage.app",
+messagingSenderId: "937573593648",
+appId: "1:937573593648:web:d1195db0ab67e06aa273f5",
+measurementId: "G-G6J2V827MS"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+
+
+document.addEventListener("DOMContentLoaded", () => {
+
+const vForm = document.getElementById("volunteer-form");
+const formCard = document.querySelector(".form-card");
+
+if(!vForm) return;
+
+vForm.addEventListener("submit", async (e)=>{
+
+e.preventDefault();
+
+console.log("Form submitted");
+
+const submitBtn = vForm.querySelector("button");
+
+submitBtn.disabled = true;
+submitBtn.textContent = "Submitting...";
+
+const fName = document.getElementById("FirstName").value;
+const lName = document.getElementById("LastName").value;
+const email = document.getElementById("UserEmail").value;
+const phone = document.getElementById("PhoneNumber").value;
+const avail = document.getElementById("Availability").value;
+const msg = document.getElementById("UserMessage").value;
+
+
+try{
+
+await addDoc(collection(db,"volunteers"),{
+
+firstName:fName,
+lastName:lName,
+emailAddress:email,
+phoneNumber:phone,
+availability:avail,
+message:msg,
+submittedAt:new Date()
+
+});
+
+console.log("Volunteer submitted");
+
+
+formCard.innerHTML = `
+
+<div style="text-align:center;padding:40px;">
+
+<i class="bi bi-check-circle-fill" style="font-size:60px;color:#28a745;"></i>
+
+<h2 style="margin-top:20px;margin-bottom:20px;color:rgb(3,58,58);font-family:Poppins,sans-serif;">Application Submitted</h2>
+
+<p>Thank you for volunteering with us.</p>
+
+<p>Our team will contact you within <strong>48 hours</strong>.</p>
+
+<a href="index.html"
+style="display:inline-block;margin-top:20px;padding:10px 20px;background:#f57c15;color:white;text-decoration:none;border-radius:5px;">
+Return Home
+</a>
+
+</div>
+
+`;
+
+}
+
+catch(error){
+
+console.error(error);
+
+alert("Something went wrong. Please try again.");
+
+submitBtn.disabled=false;
+submitBtn.textContent="Submit Application";
+
+}
+
+});
+
+});
+
+</script>
+
+
+</body>
+</html>
