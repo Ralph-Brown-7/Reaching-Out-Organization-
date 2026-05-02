@@ -20,16 +20,34 @@
                 <a href="index.html"><img src="./asset/logo.png" alt="Reaching Out"></a>
             </div>
             <div>
-                <ul>
+                <ul class="nav-links">
                     <li><a href="About.html">About Us</a></li>
                     <li><a href="Get_help.html">Get Help</a></li>
-                    <li><a href="Give_help.html" style="color: #f57c15;">Give Help</a></li>
+                    <li><a href="Give_help.html">Give Help</a></li>
                     <li><a href="Location.html">Locations</a></li>
                     <li><a href="Contact_Us.html">Contact Us</a></li>
                     <li><a href="" class="nate">Donate</a></li>
                 </ul>
             </div>
+
+            <!-- Mobile right side -->
+            <div class="header-right">
+                <a href="" class="donate-always">Donate</a>
+                <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
         </div>
+        <!-- Mobile Dropdown -->
+        <nav class="mobile-menu" id="mobileMenu">
+            <a href="About.html">About Us</a>
+            <a href="Get_help.html">Get Help</a>
+            <a href="Give_Help.html">Give Help</a>
+            <a href="Location.html">Locations</a>
+            <a href="Contact_Us.html">Contact Us</a>
+        </nav>
     </header>
     <section class="min-navbar">
         <div>
@@ -45,11 +63,11 @@
         <div class="dual-column-grid">
 
             <div class="primary-flow">
-                <header class="title-block">
+                <section class="title-block">
                     <h5 class="sub-label">Give Help</h5>
                     <h1 class="main-heading">Donate food</h1>
                     <p class="bold-lead">Our foodbank relies on your goodwill and support.</p>
-                </header>
+                </section>
 
                 <article class="narrative-section">
                     <p>We couldn't do this without you! Since 90% of our food comes directly from our community, your
@@ -93,7 +111,7 @@
                     <p>We always welcome donations and promise to use them to provide help to people in crisis.
                         Occasionally we send food to other nearby foodbanks to support their work particularly if they
                         experience shortages.</p>
-                    <p>Please <a href="#" class="inline-link">contact us</a> if you have any questions about donating
+                    <p>Please <a href="Contact_Us.html" class="inline-link">contact us</a> if you have any questions about donating
                         food.</p>
 
                     <a href="Give_Help.html" class="action-return-link">
@@ -247,6 +265,35 @@
     window.onload = updateLocationTable;
 </script> -->
 
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        // Toggle menu on click
+        hamburger.addEventListener('click', () => {
+            const isOpen = mobileMenu.classList.toggle('open');
+            hamburger.classList.toggle('open', isOpen);
+            hamburger.setAttribute('aria-expanded', isOpen);
+        });
+
+        // Close menu when a link is clicked
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+                hamburger.classList.remove('open');
+                hamburger.setAttribute('aria-expanded', false);
+            });
+        });
+
+        // Auto-close and reset when resizing back to desktop
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768) {
+                mobileMenu.classList.remove('open');
+                hamburger.classList.remove('open');
+                hamburger.setAttribute('aria-expanded', false);
+            }
+        });
+    </script>
 </body>
 
 </html>

@@ -16,7 +16,7 @@
                 <a href="index.html"><img src="./asset/logo.png" alt="Reaching Out"></a>
             </div>
             <div>
-                <ul>
+                <ul class="nav-links">
                     <li><a href="About.html">About Us</a></li>
                     <li><a href="Get_help.html">Get Help</a></li>
                     <li><a href="Give_help.html">Give Help</a></li>
@@ -25,7 +25,26 @@
                     <li><a href="" class="nate">Donate</a></li>
                 </ul>
             </div>
+
+            <!-- Mobile right side -->
+            <div class="header-right">
+                <a href="" class="donate-always">Donate</a>
+                <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
         </div>
+
+        <!-- Mobile Dropdown -->
+        <nav class="mobile-menu" id="mobileMenu">
+            <a href="About.html">About Us</a>
+            <a href="Get_help.html">Get Help</a>
+            <a href="Give_Help.html">Give Help</a>
+            <a href="Location.html">Locations</a>
+            <a href="Contact_Us.html" style="color: #f57c15;">Contact Us</a>
+        </nav>
     </header>
 
     <main class="cnt-container">
@@ -155,14 +174,15 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-apiKey: "AIzaSyAvcXCCbJwdzxymaEMJLIUgpcOa-RB1wHs",
-authDomain: "reaching-out-52e44.firebaseapp.com",
-projectId: "reaching-out-52e44",
-storageBucket: "reaching-out-52e44.firebasestorage.app",
-messagingSenderId: "937573593648",
-appId: "1:937573593648:web:d1195db0ab67e06aa273f5",
-measurementId: "G-G6J2V827MS"
+  apiKey: "AIzaSyCWR43KjDxyHrGJAfKT_ZGP_W17zczjUMo",
+  authDomain: "foodbank-18e15.firebaseapp.com",
+  projectId: "foodbank-18e15",
+  storageBucket: "foodbank-18e15.firebasestorage.app",
+  messagingSenderId: "891584104921",
+  appId: "1:891584104921:web:b26d337f9fa00c95c031c8",
+  measurementId: "G-D3CXLGFBWH"
 };
 
 const app = initializeApp(firebaseConfig);
@@ -223,5 +243,34 @@ submitBtn.disabled=false;
 });
 
 </script>
+<script>
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        // Toggle menu on click
+        hamburger.addEventListener('click', () => {
+            const isOpen = mobileMenu.classList.toggle('open');
+            hamburger.classList.toggle('open', isOpen);
+            hamburger.setAttribute('aria-expanded', isOpen);
+        });
+
+        // Close menu when a link is clicked
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+                hamburger.classList.remove('open');
+                hamburger.setAttribute('aria-expanded', false);
+            });
+        });
+
+        // Auto-close and reset when resizing back to desktop
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768) {
+                mobileMenu.classList.remove('open');
+                hamburger.classList.remove('open');
+                hamburger.setAttribute('aria-expanded', false);
+            }
+        });
+    </script>
 </body>
 </html>

@@ -22,16 +22,35 @@
                 <a href="index.html"><img src="./asset/logo.png" alt="Reaching Out"></a>
             </div>
             <div>
-                <ul>
+                <ul class="nav-links">
                     <li><a href="About.html">About Us</a></li>
-                    <li><a href="Get_help.html" style="color: #f57c15;">Get Help</a></li>
+                    <li><a href="Get_help.html">Get Help</a></li>
                     <li><a href="Give_Help.html">Give Help</a></li>
                     <li><a href="Location.html">Locations</a></li>
                     <li><a href="Contact_Us.html">Contact Us</a></li>
                     <li><a href="" class="nate">Donate</a></li>
                 </ul>
             </div>
+
+             <!-- Mobile right side -->
+            <div class="header-right">
+                <a href="" class="donate-always">Donate</a>
+                <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
         </div>
+
+        <!-- Mobile Dropdown -->
+        <nav class="mobile-menu" id="mobileMenu">
+            <a href="About.html">About Us</a>
+            <a href="Get_help.html">Get Help</a>
+            <a href="Give_Help.html">Give Help</a>
+            <a href="Location.html">Locations</a>
+            <a href="Contact_Us.html">Contact Us</a>
+        </nav>
     </header>
     <section>
         <div class="sub-nav">
@@ -70,7 +89,7 @@
             </div>
 
             <div class="intro-image">
-                <img src="images/volunteers-helping.jpg" alt="Volunteers helping community">
+                <img src="asset/reaching 2.jpeg" alt="Volunteers helping community">
 
             </div>
 
@@ -85,7 +104,7 @@
 
 
             <div class="step-card">
-                <div>
+                <div class="step-car">
                     <h3>Speak to a Referral Agency</h3>
 
                     <p>
@@ -94,13 +113,13 @@
                         They will assess your situation and provide a referral if needed.
                     </p>
                 </div>
-                <img src="images/speak-to-agency.jpg" alt="Speak to support worker">
+                <img src="asset/reaching 3.jpeg" alt="Speak to support worker">
 
             </div>
 
 
             <div class="step-card">
-                <div>
+                <div class="step-car">
                     <h3>Receive a Food Voucher</h3>
                     <p>
                         The referral agency will give you a food voucher
@@ -108,13 +127,13 @@
                         from our foodbank centre.
                     </p>
                 </div>
-                <img src="images/food-voucher.jpg" alt="Food voucher">
+                <img src="asset/food voucher.jpg" alt="Food voucher">
 
             </div>
 
 
             <div class="step-card">
-                <div>
+                <div class="step-car">
 
                     <h3>Visit the Foodbank</h3>
 
@@ -124,7 +143,7 @@
                         additional support if required.
                     </p>
                 </div>
-                <img src="images/visit-foodbank.jpg" alt="Visit foodbank">
+                <img src="asset/reaching 2.jpeg" alt="Visit foodbank">
             </div>
 
 
@@ -187,6 +206,36 @@
             <p class="copyright">© 2026 FoodBank All rights reserved.</p>
         </section>
     </footer>
+    
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        // Toggle menu on click
+        hamburger.addEventListener('click', () => {
+            const isOpen = mobileMenu.classList.toggle('open');
+            hamburger.classList.toggle('open', isOpen);
+            hamburger.setAttribute('aria-expanded', isOpen);
+        });
+
+        // Close menu when a link is clicked
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+                hamburger.classList.remove('open');
+                hamburger.setAttribute('aria-expanded', false);
+            });
+        });
+
+        // Auto-close and reset when resizing back to desktop
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768) {
+                mobileMenu.classList.remove('open');
+                hamburger.classList.remove('open');
+                hamburger.setAttribute('aria-expanded', false);
+            }
+        });
+    </script>
 </body>
 
 </html>

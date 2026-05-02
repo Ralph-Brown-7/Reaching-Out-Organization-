@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Volunteer With Us</title>
+    <title>Volunteer With Us | Reaching OUt</title>
     <link rel="stylesheet" href="reaching.css">
     <link
         href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
@@ -19,17 +19,37 @@
                 <a href="index.html"><img src="./asset/logo.png" alt="Reaching Out"></a>
             </div>
             <div>
-                <ul>
+                <ul class="nav-links">
                     <li><a href="About.html">About Us</a></li>
                     <li><a href="Get_help.html">Get Help</a></li>
-                    <li><a href="Give_help.html" style="color: #f57c15;">Give Help</a></li>
+                    <li><a href="Give_Help.html">Give Help</a></li>
                     <li><a href="Location.html">Locations</a></li>
                     <li><a href="Contact_Us.html">Contact Us</a></li>
                     <li><a href="" class="nate">Donate</a></li>
                 </ul>
             </div>
+
+             <!-- Mobile right side -->
+            <div class="header-right">
+                <a href="" class="donate-always">Donate</a>
+                <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
         </div>
+
+        <!-- Mobile Dropdown -->
+        <nav class="mobile-menu" id="mobileMenu">
+            <a href="About.html">About Us</a>
+            <a href="Get_help.html">Get Help</a>
+            <a href="Give_Help.html">Give Help</a>
+            <a href="Location.html">Locations</a>
+            <a href="Contact_Us.html">Contact Us</a>
+        </nav>
     </header>
+
     <section class="min-navbar">
         <div>
             <ul>
@@ -63,7 +83,7 @@
             <aside class="sidebar">
                 <div class="feature-card">
                     <div class="img-wrapper">
-                        <img src="images/fundraiser.jpg" alt="Fundraising image">
+                        <img src="asset/Donate.jpg" alt="Fundraising image">
                     </div>
                     <div class="card-caption">
                         <a href="#">Could you host a foodbank fundraiser?</a>
@@ -72,7 +92,7 @@
 
                 <div class="feature-card">
                     <div class="img-wrapper">
-                        <img src="images/packing.jpg" alt="Packing food">
+                        <img src="asset/reaching 2.jpeg" alt="Packing food">
                     </div>
                     <div class="card-caption">
                         <a href="#">Learn more about our packing teams</a>
@@ -141,6 +161,36 @@
             <p class="copyright">© 2026 FoodBank All rights reserved.</p>
         </section>
     </footer>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        // Toggle menu on click
+        hamburger.addEventListener('click', () => {
+            const isOpen = mobileMenu.classList.toggle('open');
+            hamburger.classList.toggle('open', isOpen);
+            hamburger.setAttribute('aria-expanded', isOpen);
+        });
+
+        // Close menu when a link is clicked
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+                hamburger.classList.remove('open');
+                hamburger.setAttribute('aria-expanded', false);
+            });
+        });
+
+        // Auto-close and reset when resizing back to desktop
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768) {
+                mobileMenu.classList.remove('open');
+                hamburger.classList.remove('open');
+                hamburger.setAttribute('aria-expanded', false);
+            }
+        });
+    </script>
 </body>
 
 </html>
